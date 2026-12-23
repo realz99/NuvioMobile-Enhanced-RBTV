@@ -17,6 +17,10 @@ jobs:
   full-debug-build:
     name: Build fullDebug APK
     runs-on: ubuntu-latest
+    env:
+      # Public client configuration published by NuvioMedia/self-host.
+      NUVIO_SUPABASE_URL: https://api.nuvio.tv
+      NUVIO_SUPABASE_ANON_KEY: sb_publishable_1Clq8rlTVACkdcZuqr6_AD__xUUC_EN
 
     steps:
       - name: Checkout
@@ -48,7 +52,9 @@ jobs:
           cargo install cargo-ndk --locked
 
       - name: Build fullDebug APK
-        run: ./gradlew :androidApp:assembleFullDebug -Pnuvio.android.distribution=full -Pnuvio.ios.distribution=appstore --stacktrace
+        run: |
+          test -n "$NUVIO_SUPABASE_URL" && test -n "$NUVIO_SUPABASE_ANON_KEY"
+          ./gradlew :androidApp:assembleFullDebug -Pnuvio.android.distribution=full -Pnuvio.ios.distribution=appstore -Pandroid.injected.testOnly=false --stacktrace
 
       - name: Upload fullDebug APK
         uses: actions/upload-artifact@v7
