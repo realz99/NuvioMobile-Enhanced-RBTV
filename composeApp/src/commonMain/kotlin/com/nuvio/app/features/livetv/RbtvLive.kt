@@ -196,7 +196,7 @@ object RbtvLive {
             group = SOURCE_NAME,
             playlistId = SOURCE_ID,
             playlistName = SOURCE_NAME,
-            headers = stream.headers,
+            headers = HEADERS + stream.headers,
         )
     }
 
