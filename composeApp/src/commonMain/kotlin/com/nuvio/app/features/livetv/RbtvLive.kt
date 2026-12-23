@@ -13,7 +13,7 @@ import kotlin.concurrent.Volatile
  * without its ad SDK. The feed is protobuf; stream URLs are ROT47-obfuscated and resolved per
  * stream. Every stream is a direct HLS playlist, so playback never opens a web page or a popup.
  */
-internal object RbtvLive {
+object RbtvLive {
     const val SOURCE_ID = "rbtv:live"
     const val SOURCE_NAME = "RBTV+"
     const val LEAGUE_ID = "rbtv"
