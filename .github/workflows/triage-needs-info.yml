@@ -1,0 +1,29 @@
+name: Triage issues
+
+on:
+  issues:
+    types: [opened, edited, reopened]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    concurrency: triage-${{ github.event.issue.number || 'unlabeled' }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: .github/scripts
+          persist-credentials: false
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const { triage, labelUnclassified } = require('./.github/scripts/triage.js');
+            if (context.eventName === 'workflow_dispatch') {
+              await labelUnclassified(github, context.repo);
+            } else {
+              await triage(github, context.repo, context.payload.issue.number);
+            }
