@@ -23,6 +23,13 @@ object RbtvLive {
     private const val ORIGIN = "https://www.rbtv77.com"
     private const val REFERER = "https://teagan01bp.mvksstick9uq6cprotection.cfd/"
     private val HEADERS = mapOf("user-agent" to UA, "origin" to ORIGIN, "referer" to REFERER)
+    private fun playbackHeaders(custom: Map<String, String>): Map<String, String> =
+        mutableMapOf("User-Agent" to UA, "Origin" to ORIGIN, "Referer" to REFERER).apply {
+            custom.forEach { (name, value) ->
+                keys.firstOrNull { it.equals(name, ignoreCase = true) }?.let { remove(it) }
+                put(name, value)
+            }
+        }
     private const val MAX_FEED_BYTES = 4 * 1024 * 1024
 
     /** PBSportType values the feed knows. */
@@ -196,7 +203,7 @@ object RbtvLive {
             group = SOURCE_NAME,
             playlistId = SOURCE_ID,
             playlistName = SOURCE_NAME,
-            headers = HEADERS + stream.headers,
+            headers = playbackHeaders(stream.headers),
         )
     }
 
