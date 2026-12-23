@@ -4,6 +4,7 @@ import com.nuvio.app.features.addons.httpRequestRaw
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -35,7 +36,12 @@ internal object AdBlock {
     fun start() {
         if (started) return
         started = true
-        scope.launch { runCatching { refreshIfNeeded() } }
+        scope.launch {
+            while (true) {
+                runCatching { refreshIfNeeded() }
+                delay(60 * 60_000L)
+            }
+        }
     }
 
     suspend fun refreshIfNeeded(force: Boolean = false) {
